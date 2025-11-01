@@ -1,0 +1,22 @@
+{
+  "type": "module",
+  "name": "projeto-gulp",
+  "version": "1.0.0",
+  "description": "Projeto com Gulp para compilar SASS, minificar JS e otimizar imagens.",
+  "main": "gulpfile.js",
+  "scripts": {
+    "sass": "gulp sass",
+    "js": "gulp js",
+    "img": "gulp img",
+    "watch": "gulp watch",
+    "build": "gulp"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.0",
+    "gulp-imagemin": "^7.1.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-uglify": "^3.0.2",
+    "sass": "^1.78.0"
+  }
+}
