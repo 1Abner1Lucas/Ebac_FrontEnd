@@ -1,0 +1,134 @@
+$font-family: "Roboto", sans-serif;
+$bg-body: #f5f6fa;
+$color-header: #182c61;
+$color-button: #44bd32;
+$color-button-hover: #4cd137;
+$max-width-container: 1024px;
+
+@mixin container {
+  max-width: $max-width-container;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@mixin respond($break) {
+  @if $break == tablet {
+    @media screen and (max-width: 1023px) {
+      @content;
+    }
+  } @else if $break == mobile {
+    @media screen and (max-width: 767px) {
+      @content;
+    }
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: $font-family;
+}
+
+body {
+  background-color: $bg-body;
+}
+
+li {
+  list-style: none;
+}
+
+header {
+  background-color: $color-header;
+  position: sticky;
+  top: 0;
+  left: 0;
+
+  .container {
+    @include container;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+  }
+
+  nav {
+    .menu {
+      display: flex;
+
+      li {
+        font-weight: bold;
+        margin-left: 24px;
+
+        a {
+          color: #fff;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+}
+
+section {
+  padding: 56px 0;
+
+  .container {
+    @include container;
+  }
+
+  .products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 32.66%);
+    column-gap: 1%;
+    row-gap: 4%;
+    width: 100%;
+
+    .product-item {
+      img {
+        width: 100%;
+        border-radius: 16px;
+      }
+
+      h4 {
+        margin: 8px 0;
+      }
+
+      .product-button {
+        display: block;
+        background-color: $color-button;
+        color: #fff;
+        text-align: center;
+        padding: 8px 0;
+        border-radius: 8px;
+        margin-top: 8px;
+        text-decoration: none;
+
+        &:hover {
+          background-color: $color-button-hover;
+        }
+      }
+    }
+  }
+}
+
+@include respond(tablet) {
+  .container {
+    max-width: 80%;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 48.5%);
+    column-gap: 3%;
+  }
+}
+
+@include respond(mobile) {
+  .products {
+    display: block;
+
+    .product-item {
+      margin-bottom: 32px;
+    }
+  }
+}
